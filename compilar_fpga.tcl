@@ -10,6 +10,7 @@ opt_design
 place_design
 phys_opt_design
 route_design
+write_checkpoint -force $sal/ft601_routed.dcp   ;# lo usa reporte_fpga.sh
 report_timing_summary -file $sal/timing.rpt
 report_utilization    -file $sal/utilizacion.rpt
 set wns [get_property SLACK [get_timing_paths -delay_type max]]

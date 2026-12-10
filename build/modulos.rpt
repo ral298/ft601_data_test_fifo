@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date         : Wed Dec  9 21:55:31 2026
+| Host         : ral298-System-Product-Name running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file /tmp/tmp.r4Q9Ho7S7o/modulos.rpt
+| Design       : ft601
+| Device       : xc7a75tfgg484-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                 Instance                                |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| ft601                                                                   |                                                (top) |       2176 |       1958 |      24 |  194 | 3628 |     40 |      0 |          0 |
+|   (ft601)                                                               |                                                (top) |         33 |         33 |       0 |    0 |  101 |      0 |      0 |          0 |
+|   dbg_hub                                                               |                                              dbg_hub |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
+|     inst                                                                |                           dbg_hub_xsdbm_v3_0_4_xsdbm |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
+|       BSCANID.u_xsdbm_id                                                |                        dbg_hub_xsdbm_v3_0_4_xsdbm_id |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch                                 |                    dbg_hub_xsdbm_v3_0_4_bscan_switch |        124 |        124 |       0 |    0 |  125 |      0 |      0 |          0 |
+|         CORE_XSDB.UUT_MASTER                                            |                       dbg_hub_xsdbm_v3_0_4_icon2xsdb |        297 |        273 |      24 |    0 |  566 |      0 |      0 |          0 |
+|           U_ICON_INTERFACE                                              |                              dbg_hub_xsdbm_v3_0_4_if |        165 |        141 |      24 |    0 |  456 |      0 |      0 |          0 |
+|             U_CMD6_WR                                                   |                           dbg_hub_xsdbm_v3_0_4_wrreg |         45 |         33 |      12 |    0 |  110 |      0 |      0 |          0 |
+|               U_WR_FIFO                                                 |                          dbg_hub_xsdbm_v3_0_4_wrfifo |         43 |         31 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst                   |                       dbg_hub_fifo_generator_v13_1_5 |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                   inst_fifo_gen                                         |                 dbg_hub_fifo_generator_v13_1_5_synth |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                     gconvfifo.rf                                        |                           dbg_hub_fifo_generator_top |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                       grf.rf                                            |                       dbg_hub_fifo_generator_ramfifo |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|             U_CMD4                                                      |         dbg_hub_xsdbm_v3_0_4_ctl_reg__parameterized0 |         12 |         12 |       0 |    0 |   62 |      0 |      0 |          0 |
+|             U_CMD6_RD                                                   |                           dbg_hub_xsdbm_v3_0_4_rdreg |         69 |         57 |      12 |    0 |  134 |      0 |      0 |          0 |
+|               U_RD_FIFO                                                 |                          dbg_hub_xsdbm_v3_0_4_rdfifo |         67 |         55 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_4_rdfifo_inst                   |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                   inst_fifo_gen                                         | dbg_hub_fifo_generator_v13_1_5_synth__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                     gconvfifo.rf                                        |           dbg_hub_fifo_generator_top__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                       grf.rf                                            |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                                         |                         dbg_hub_xsdbm_v3_0_4_bus_ctl |         84 |         84 |       0 |    0 |   54 |      0 |      0 |          0 |
+|   i_pcileech_ft601                                                      |                                       pcileech_ft601 |        151 |        151 |       0 |    0 |  183 |      0 |      0 |          0 |
+|   loop                                                                  |                                       ft601_loopback |         90 |         90 |       0 |    0 |   78 |     32 |      0 |          0 |
+|   u_ila_0                                                               |                                              u_ila_0 |        692 |        598 |       0 |   94 | 1231 |      4 |      0 |          0 |
+|     inst                                                                |                              u_ila_0_ila_v6_2_18_ila |        692 |        598 |       0 |   94 | 1231 |      4 |      0 |          0 |
+|       ila_core_inst                                                     |                         u_ila_0_ila_v6_2_18_ila_core |        691 |        597 |       0 |   94 | 1225 |      4 |      0 |          0 |
+|         (ila_core_inst)                                                 |                         u_ila_0_ila_v6_2_18_ila_core |         17 |          0 |       0 |   17 |   76 |      0 |      0 |          0 |
+|         u_ila_cap_ctrl                                                  |              u_ila_0_ila_v6_2_18_ila_cap_ctrl_legacy |         69 |         22 |       0 |   47 |  147 |      0 |      0 |          0 |
+|           u_cap_addrgen                                                 |                  u_ila_0_ila_v6_2_18_ila_cap_addrgen |         54 |         17 |       0 |   37 |  141 |      0 |      0 |          0 |
+|             (u_cap_addrgen)                                             |                  u_ila_0_ila_v6_2_18_ila_cap_addrgen |         13 |         12 |       0 |    1 |   78 |      0 |      0 |          0 |
+|         u_ila_regs                                                      |                     u_ila_0_ila_v6_2_18_ila_register |        504 |        503 |       0 |    1 |  835 |      0 |      0 |          0 |
+|           (u_ila_regs)                                                  |                     u_ila_0_ila_v6_2_18_ila_register |        254 |        253 |       0 |    1 |  158 |      0 |      0 |          0 |
+|           U_XSDB_SLAVE                                                  |                           u_ila_0_xsdbs_v1_0_5_xsdbs |         76 |         76 |       0 |    0 |  213 |      0 |      0 |          0 |
+|         u_trig                                                          |                      u_ila_0_ila_v6_2_18_ila_trigger |         45 |         18 |       0 |   27 |   75 |      0 |      0 |          0 |
+|           U_TM                                                          |                   u_ila_0_ila_v6_2_18_ila_trig_match |         39 |         17 |       0 |   22 |   70 |      0 |      0 |          0 |
+|             N_DDR_MODE.G_NMU[0].U_M                                     |           u_ila_0_ltlib_v1_0_3_match__parameterized0 |         17 |          0 |       0 |   17 |   66 |      0 |      0 |          0 |
+|               (allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst) |      u_ila_0_ltlib_v1_0_3_allx_typeA__parameterized0 |          0 |          0 |       0 |    0 |   64 |      0 |      0 |          0 |
+|         xsdb_memory_read_inst                                           |                   u_ila_0_ltlib_v1_0_3_generic_memrd |         47 |         45 |       0 |    2 |   58 |      0 |      0 |          0 |
+|   u_ila_1                                                               |                                              u_ila_1 |        738 |        638 |       0 |  100 | 1282 |      4 |      0 |          0 |
+|     inst                                                                |                              u_ila_1_ila_v6_2_18_ila |        738 |        638 |       0 |  100 | 1282 |      4 |      0 |          0 |
+|       ila_core_inst                                                     |                         u_ila_1_ila_v6_2_18_ila_core |        737 |        637 |       0 |  100 | 1276 |      4 |      0 |          0 |
+|         (ila_core_inst)                                                 |                         u_ila_1_ila_v6_2_18_ila_core |         18 |          0 |       0 |   18 |   77 |      0 |      0 |          0 |
+|         u_ila_cap_ctrl                                                  |              u_ila_1_ila_v6_2_18_ila_cap_ctrl_legacy |         69 |         22 |       0 |   47 |  147 |      0 |      0 |          0 |
+|           u_cap_addrgen                                                 |                  u_ila_1_ila_v6_2_18_ila_cap_addrgen |         54 |         17 |       0 |   37 |  141 |      0 |      0 |          0 |
+|             (u_cap_addrgen)                                             |                  u_ila_1_ila_v6_2_18_ila_cap_addrgen |         13 |         12 |       0 |    1 |   78 |      0 |      0 |          0 |
+|         u_ila_regs                                                      |                     u_ila_1_ila_v6_2_18_ila_register |        544 |        543 |       0 |    1 |  879 |      0 |      0 |          0 |
+|           (u_ila_regs)                                                  |                     u_ila_1_ila_v6_2_18_ila_register |        265 |        264 |       0 |    1 |  159 |      0 |      0 |          0 |
+|           U_XSDB_SLAVE                                                  |                           u_ila_1_xsdbs_v1_0_5_xsdbs |         76 |         76 |       0 |    0 |  213 |      0 |      0 |          0 |
+|         u_trig                                                          |                      u_ila_1_ila_v6_2_18_ila_trigger |         50 |         18 |       0 |   32 |   80 |      0 |      0 |          0 |
+|           U_TM                                                          |                   u_ila_1_ila_v6_2_18_ila_trig_match |         44 |         17 |       0 |   27 |   74 |      0 |      0 |          0 |
+|             N_DDR_MODE.G_NMU[0].U_M                                     |           u_ila_1_ltlib_v1_0_3_match__parameterized0 |         17 |          0 |       0 |   17 |   66 |      0 |      0 |          0 |
+|               (allx_typeA_match_detection.ltlib_v1_0_3_allx_typeA_inst) |      u_ila_1_ltlib_v1_0_3_allx_typeA__parameterized0 |          0 |          0 |       0 |    0 |   64 |      0 |      0 |          0 |
+|         xsdb_memory_read_inst                                           |                   u_ila_1_ltlib_v1_0_3_generic_memrd |         47 |         45 |       0 |    2 |   59 |      0 |      0 |          0 |
++-------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,3 @@
+# Punto de control de Vivado: se regenera con ./compilar_fpga.sh
+build/*.dcp
+__pycache__/

@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Wed Dec  9 21:29:25 2026
+| Date         : Wed Dec  9 21:55:31 2026
 | Host         : ral298-System-Product-Name running 64-bit Ubuntu 22.04.5 LTS
-| Command      : report_utilization -file /home/ral298/ft601_data_test_fifo/build/utilizacion.rpt
+| Command      : report_utilization -file /tmp/tmp.r4Q9Ho7S7o/utilizacion.rpt
 | Design       : ft601
 | Device       : xc7a75tfgg484-2
 | Speed File   : -2

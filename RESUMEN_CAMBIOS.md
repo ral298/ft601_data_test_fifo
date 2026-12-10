@@ -201,6 +201,7 @@ Se siguen comprobando **todas** las palabras, igual que antes.
 |---|---|
 | `programar_fpga.sh` / `.tcl` | Programa la FPGA por JTAG con Vivado 2025.1, sin interfaz gráfica |
 | `compilar_fpga.sh` / `.tcl` | Compila el Verilog y genera `build/ft601.bit` (unos 3 min) |
+| `reporte_fpga.sh` / `.tcl` / `.py` | Muestra recursos y frecuencias; los guarda en `REPORTE_FPGA.txt` y `.md` |
 | `sim/tb_ft601_grande.v` | Testbench con un modelo del chip FT601 |
 | `sim/correr_sim.py` | Genera los datos con numpy, simula con Icarus y compara |
 | `build/` | Bitstream nuevo y reportes de Vivado |
