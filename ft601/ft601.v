@@ -95,6 +95,7 @@ module ft601 /*#(
     //assign user_ld1_n= ~com_rx_valid32;
     OBUF led_ld1_obuf(.O(user_ld1_n), .I(led_pwronblink));
     
+    wire        fifo_rx_ok;   // la FIFO tiene espacio para recibir del FT601
     // ----------------------------------------------------
     // BUFFERED COMMUNICATION DEVICE (FT601)
     // ----------------------------------------------------
@@ -153,6 +154,7 @@ module ft601 /*#(
         .dout_valid         ( com_rx_valid32        ),  // ->        
         .din                ( core_din_n              ),  // <- [31:0]
         .din_wr_en          ( core_din_wr_en_n        ),  // <-
+        .rx_ok              ( fifo_rx_ok            ),
         .din_req_data       ( core_din_ready        )   // ->  //solicita que le pasen un siguiente dato, la fifo tendra que ddar el siguiente dato al ser solicitado. 
     );
 	 
@@ -167,7 +169,8 @@ module ft601 /*#(
 
         .dout_data  (core_din),
         .dout_valid (core_din_wr_en),
-        .dout_req_data(core_din_ready)
+        .dout_req_data(core_din_ready),
+        .rx_ok      (fifo_rx_ok)
     );
     
     // ----------------------------------------------------

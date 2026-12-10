@@ -81,18 +81,19 @@ module ft601_loopback (
     // Hacia pcileech_ft601 (FPGA -> PC)
     output reg  [31:0] dout_data,
     output reg         dout_valid,
-    input  wire        dout_req_data
+    input  wire        dout_req_data,
+    output reg         rx_ok        // 1 = hay espacio, se puede recibir
 );
 
-    // 2048 palabras x 32 bits = 8192 bytes = 8 KiB
-    parameter integer fin = 2048;
+    // 32768 palabras x 32 bits = 128 KiB (Block RAM)
+    parameter integer fin = 32768;
 
     localparam integer PTR_WIDTH =
-        (fin <= 2) ? 1 : 12;
+        (fin <= 2) ? 1 : $clog2(fin);
 
     localparam integer COUNT_WIDTH = PTR_WIDTH +1 ;
 
-    reg [31:0] fifo_mem [0:fin-1];
+    (* ram_style = "block" *) reg [31:0] fifo_mem [0:fin-1];
 
     reg [PTR_WIDTH-1:0] wr_ptr;
     reg [PTR_WIDTH-1:0] rd_ptr;
@@ -108,21 +109,33 @@ module ft601_loopback (
     // también se puede aceptar una escritura.
     wire write_fire = din_valid && (!fifo_full || read_fire);
 
+    // Memoria aparte y sin reset: con reset asincrono Vivado no puede usar
+    // Block RAM y gastaba 65 mil flip-flops (73% de la FPGA).
+    always @(posedge clk) begin
+        if (write_fire) fifo_mem[wr_ptr] <= din_data;
+        if (read_fire)  dout_data <= fifo_mem[rd_ptr];
+    end
+
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             wr_ptr     <= 0;
             rd_ptr     <= 0;
             fifo_count <= 0;
-            dout_data  <= 0;
             dout_valid <= 0;
+            rx_ok      <= 1'b1;
         end else begin
 
             dout_valid <= 1'b0;
 
+            // Freno de recepcion con histeresis: parar casi llena (margen para
+            // los datos en camino) y reanudar cuando quepan 1024 palabras.
+            if (fifo_count >= fin - 16)
+                rx_ok <= 1'b0;
+            else if (fifo_count <= fin - 16 - 1024)
+                rx_ok <= 1'b1;
+
             // ESCRITURA
             if (write_fire) begin
-                fifo_mem[wr_ptr] <= din_data;
-
                 if (wr_ptr == fin - 1)
                     wr_ptr <= 0;
                 else
@@ -131,7 +144,6 @@ module ft601_loopback (
 
             // LECTURA
             if (read_fire) begin
-                dout_data  <= fifo_mem[rd_ptr];
                 dout_valid <= 1'b1;
 
                 if (rd_ptr == fin - 1)

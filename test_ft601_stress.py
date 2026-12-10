@@ -3,28 +3,31 @@
 
 """
 Prueba de estrés FT601 <-> FPGA.
-Cada interacción envía 40 palabras de 32 bits (160 bytes), lee la respuesta
-y compara palabra por palabra.
+Cada transacción envía un bloque de palabras de 32 bits, lee la respuesta y
+compara palabra por palabra (con numpy, para no frenar la medición).
 
 Uso:
     python3 test_ft601_stress.py
     python3 test_ft601_stress.py --batches 10000
     python3 test_ft601_stress.py --batches 1000 --range 0 100
+    python3 test_ft601_stress.py --batches 1000 --words 1024
 
 Por defecto se prueban palabras aleatorias de 32 bits completos.
 Usa "--range 0 100" para conservar el rango del script original.
 """
 
 import argparse
-import random
 import sys
 import time
 
+import numpy as np
 import PyD3XX
 
-WORDS_PER_BATCH =1024
+WORDS_PER_BATCH = 32768   # máximo: lo que cabe en la FIFO de la FPGA (--words)
 BYTES_PER_WORD = 4
 BYTES_PER_BATCH = WORDS_PER_BATCH * BYTES_PER_WORD
+TIMEOUT_MS = 2000         # para no quedarse colgado si la FPGA no responde
+MAX_ERRORES = 50          # errores que se guardan y muestran en detalle
 
 
 def status_text(status):
@@ -88,7 +91,7 @@ def write_batch(device, pipes, raw_bytes):
 
     if PyD3XX.Platform in ("linux", "darwin"):
         status, bytes_written = PyD3XX.FT_WritePipe(
-            device, 0x02, write_buffer, len(raw_bytes), 0
+            device, 0x02, write_buffer, len(raw_bytes), TIMEOUT_MS
         )
     else:
         # Se conserva la forma de llamada usada en el script original.
@@ -101,17 +104,23 @@ def write_batch(device, pipes, raw_bytes):
 
 def read_batch(device, pipes):
     if PyD3XX.Platform in ("linux", "darwin"):
-        status, read_buffer, bytes_read = PyD3XX.FT_ReadPipe(
-            device, 0x82, BYTES_PER_BATCH, 0
-        )
-    else:
-        status, read_buffer, bytes_read = PyD3XX.FT_ReadPipe(
-            device, pipes[1], 1, PyD3XX.NULL
-        )
+        # Una lectura puede devolver menos bytes de los pedidos: juntar hasta
+        # completar el bloque.
+        raw = b""
+        while len(raw) < BYTES_PER_BATCH:
+            status, read_buffer, bytes_read = PyD3XX.FT_ReadPipe(
+                device, 0x82, BYTES_PER_BATCH - len(raw), TIMEOUT_MS
+            )
+            raw += bytes(read_buffer.Value())[:bytes_read]
+            if status != PyD3XX.FT_OK or bytes_read == 0:
+                break
+        return status, raw, len(raw)
 
+    status, read_buffer, bytes_read = PyD3XX.FT_ReadPipe(
+        device, pipes[1], 1, PyD3XX.NULL
+    )
     if status != PyD3XX.FT_OK:
-        return status, b"", bytes_read if "bytes_read" in locals() else 0
-
+        return status, b"", bytes_read
     raw = bytes(read_buffer.Value())
     # bytes_read es el número informado por el driver; no asumir que siempre
     # coincide con la longitud del objeto Buffer.
@@ -119,17 +128,19 @@ def read_batch(device, pipes):
     return status, raw[:usable], int(bytes_read)
 
 
-def to_bytes(words):
-    return b"".join(word.to_bytes(BYTES_PER_WORD, "little") for word in words)
-
-
 def main():
+    global WORDS_PER_BATCH, BYTES_PER_BATCH
     parser = argparse.ArgumentParser(
-        description="Prueba de estrés FT601: 40 palabras por transacción."
+        description="Prueba de estrés FT601 <-> FPGA (loopback)."
     )
     parser.add_argument(
         "--batches", type=int, default=None,
-        help="cantidad de transacciones de 40 palabras (predeterminado: preguntar)"
+        help="cantidad de transacciones (predeterminado: preguntar)"
+    )
+    parser.add_argument(
+        "--words", type=int, default=WORDS_PER_BATCH,
+        help=f"palabras de 32 bits por transacción, 1 a {WORDS_PER_BATCH} "
+             f"(predeterminado: {WORDS_PER_BATCH})"
     )
     parser.add_argument(
         "--range", dest="value_range", nargs=2, type=lambda x: int(x, 0),
@@ -142,18 +153,24 @@ def main():
         help="semilla aleatoria para reproducir una prueba"
     )
     parser.add_argument(
-        "--progress-every", type=int, default=10,
-        help="mostrar avance cada N transacciones (predeterminado: 10)"
+        "--progress-every", type=int, default=100,
+        help="mostrar avance cada N transacciones (predeterminado: 100)"
     )
     args = parser.parse_args()
 
     if args.batches is None:
-        answer = input("¿Cuántas transacciones de 40 datos quieres ejecutar? [1000]: ").strip()
+        answer = input("¿Cuántas transacciones quieres ejecutar? [1000]: ").strip()
         args.batches = int(answer) if answer else 1000
 
     if args.batches <= 0:
         print("La cantidad de transacciones debe ser mayor que cero.")
         return 2
+
+    if not 1 <= args.words <= WORDS_PER_BATCH:
+        print(f"--words debe estar entre 1 y {WORDS_PER_BATCH}.")
+        return 2
+    WORDS_PER_BATCH = args.words
+    BYTES_PER_BATCH = WORDS_PER_BATCH * BYTES_PER_WORD
 
     minimum, maximum = args.value_range
     if minimum < 0 or maximum > 0xFFFFFFFF or minimum > maximum:
@@ -163,8 +180,7 @@ def main():
     if args.progress_every <= 0:
         args.progress_every = 1
 
-    if args.seed is not None:
-        random.seed(args.seed)
+    rng = np.random.default_rng(args.seed)
 
     # Reduce el ruido de la biblioteca durante pruebas largas, si la versión
     # instalada expone PRINT_ERRORS. En caso contrario conserva PRINT_ALL.
@@ -191,17 +207,19 @@ def main():
     words_good = 0
     words_bad = 0
     failures = []
+    usb_time = 0.0   # solo escribir + leer, sin generar ni comparar
     start_time = time.monotonic()
     abort_reason = None
 
     try:
         for batch_number in range(1, args.batches + 1):
-            expected_words = [
-                random.randint(minimum, maximum) for _ in range(WORDS_PER_BATCH)
-            ]
-            raw_write = to_bytes(expected_words)
+            expected_words = rng.integers(
+                minimum, maximum, WORDS_PER_BATCH, dtype=np.uint32, endpoint=True
+            ).astype("<u4", copy=False)
+            raw_write = expected_words.tobytes()
             batches_attempted += 1
-            batch_failures_before = len(failures)
+            bad_before = words_bad
+            usb_start = time.perf_counter()
 
             # Escribir el bloque completo.
             status, bytes_written = write_batch(device, pipes, raw_write)
@@ -214,26 +232,27 @@ def main():
                     f"falló la escritura ({description}); "
                     f"bytes escritos={bytes_written}, esperados={BYTES_PER_BATCH}"
                 )
-                for i, expected in enumerate(expected_words, start=1):
+                for i, expected in enumerate(expected_words[:MAX_ERRORES].tolist(), start=1):
                     failures.append({
                         "batch": batch_number, "index": i,
                         "expected": expected, "actual": None, "reason": reason
                     })
                 abort_reason = (
-                    "La escritura no completó los 160 bytes. Se detiene la prueba "
+                    "La escritura no completó el bloque. Se detiene la prueba "
                     "para evitar desalinear las siguientes lecturas."
                 )
                 break
 
             # Leer la respuesta del bloque.
             status, raw_read, bytes_read = read_batch(device, pipes)
+            usb_time += time.perf_counter() - usb_start
             if status != PyD3XX.FT_OK:
                 words_tested += WORDS_PER_BATCH
                 words_bad += WORDS_PER_BATCH
                 batches_bad += 1
                 description = status_text(status)
                 reason = f"falló la lectura ({description})"
-                for i, expected in enumerate(expected_words, start=1):
+                for i, expected in enumerate(expected_words[:MAX_ERRORES].tolist(), start=1):
                     failures.append({
                         "batch": batch_number, "index": i,
                         "expected": expected, "actual": None, "reason": reason
@@ -242,37 +261,33 @@ def main():
                 break
 
             # Comparar palabra por palabra, respetando little-endian.
-            batch_good_words = 0
-            for i, expected in enumerate(expected_words):
-                offset = i * BYTES_PER_WORD
-                if offset + BYTES_PER_WORD <= len(raw_read):
-                    actual = int.from_bytes(
-                        raw_read[offset:offset + BYTES_PER_WORD], "little"
+            n_read = min(len(raw_read) // BYTES_PER_WORD, WORDS_PER_BATCH)
+            actual_words = np.frombuffer(raw_read, dtype="<u4", count=n_read)
+            wrong = np.flatnonzero(actual_words != expected_words[:n_read])
+            missing = WORDS_PER_BATCH - n_read
+            words_tested += WORDS_PER_BATCH
+            words_bad += len(wrong) + missing
+            words_good += n_read - len(wrong)
+            room = max(MAX_ERRORES - len(failures), 0)
+            for i in wrong[:room].tolist():
+                failures.append({
+                    "batch": batch_number, "index": i + 1,
+                    "expected": int(expected_words[i]),
+                    "actual": int(actual_words[i]),
+                    "reason": "valor recibido distinto al enviado"
+                })
+            room = max(MAX_ERRORES - len(failures), 0)
+            for i in range(n_read, min(WORDS_PER_BATCH, n_read + room)):
+                failures.append({
+                    "batch": batch_number, "index": i + 1,
+                    "expected": int(expected_words[i]), "actual": None,
+                    "reason": (
+                        f"palabra ausente: lectura de {bytes_read} bytes "
+                        f"(se necesitan {BYTES_PER_BATCH})"
                     )
-                    words_tested += 1
-                    if actual == expected:
-                        words_good += 1
-                        batch_good_words += 1
-                    else:
-                        words_bad += 1
-                        failures.append({
-                            "batch": batch_number, "index": i + 1,
-                            "expected": expected, "actual": actual,
-                            "reason": "valor recibido distinto al enviado"
-                        })
-                else:
-                    words_tested += 1
-                    words_bad += 1
-                    failures.append({
-                        "batch": batch_number, "index": i + 1,
-                        "expected": expected, "actual": None,
-                        "reason": (
-                            f"palabra ausente: lectura de {bytes_read} bytes "
-                            f"(se necesitan {BYTES_PER_BATCH})"
-                        )
-                    })
+                })
 
-            if len(failures) == batch_failures_before:
+            if words_bad == bad_before:
                 batches_good += 1
             else:
                 batches_bad += 1
@@ -329,11 +344,15 @@ def main():
         print(f"Rendimiento comprobado:   {words_tested / elapsed:.2f} palabras/s")
         print(f"Rendimiento comprobado [MB/s]:   {((words_tested / elapsed)*32/8/(10**6)):.2f} MB/s")
 
+    if usb_time > 0:
+        print(f"Velocidad USB+FPGA [MB/s]:       "
+              f"{batches_attempted * BYTES_PER_BATCH / usb_time / 1e6:.2f} MB/s por sentido")
+
     if abort_reason:
         print(f"\nMOTIVO DE PARADA: {abort_reason}")
 
     if failures:
-        print(f"\nERRORES DETECTADOS ({len(failures):,} palabras):")
+        print(f"\nERRORES DETECTADOS ({words_bad:,} palabras; se muestran {len(failures):,}):")
         for failure in failures:
             expected = f"0x{failure['expected']:08X}"
             actual = (
