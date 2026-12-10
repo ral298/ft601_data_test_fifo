@@ -3,25 +3,23 @@
 - **FPGA:** xc7a75tfgg484-2
 - **Vivado:** 2025.1
 - **Diseño compilado:** 2026-12-09 21:52
-- **Reporte generado:** 2026-12-09 21:55
+- **Reporte generado:** 2026-12-09 22:11
 
 ## 1. Recursos usados
 
-| Recurso                 | Usado | Disponible | % usado | % antes |
-|-------------------------|------:|-----------:|--------:|--------:|
-| LUT                     | 2,176 |     47,200 |   4.61% |  46.05% |
-|   - como lógica         | 1,958 |     47,200 |   4.15% |  45.59% |
-|   - como memoria        |   218 |     19,000 |   1.15% |   1.15% |
-| Flip-flops              | 3,628 |     94,400 |   3.84% |  73.34% |
-| Slices                  | 1,209 |     15,850 |   7.63% |  99.32% |
-| Block RAM (36 Kb)       |    40 |        105 |  38.10% |   7.62% |
-| DSP                     |     0 |        180 |   0.00% |   0.00% |
-| Pines de E/S            |    48 |        285 |  16.84% |  16.84% |
-| Buffers de reloj (BUFG) |     3 |         32 |   9.38% |   9.38% |
-| MMCM                    |     0 |          6 |   0.00% |   0.00% |
-| PLL                     |     0 |          6 |   0.00% |   0.00% |
-
-"% antes" es la compilación del proyecto en ft601.runs/impl_1.
+| Recurso                 | Usado | Disponible | % usado |
+|-------------------------|------:|-----------:|--------:|
+| LUT                     | 2,176 |     47,200 |   4.61% |
+|   - como lógica         | 1,958 |     47,200 |   4.15% |
+|   - como memoria        |   218 |     19,000 |   1.15% |
+| Flip-flops              | 3,628 |     94,400 |   3.84% |
+| Slices                  | 1,209 |     15,850 |   7.63% |
+| Block RAM (36 Kb)       |    40 |        105 |  38.10% |
+| DSP                     |     0 |        180 |   0.00% |
+| Pines de E/S            |    48 |        285 |  16.84% |
+| Buffers de reloj (BUFG) |     3 |         32 |   9.38% |
+| MMCM                    |     0 |          6 |   0.00% |
+| PLL                     |     0 |          6 |   0.00% |
 
 ## 2. Recursos por módulo
 
@@ -47,12 +45,12 @@ La depuración (ILA) ocupa el 87% de las LUT y el 90% de los flip-flops usados. 
 
 "Frecuencia" es la definida en el .xdc, no una medición. "Máx. interna" es la que aguantaría la lógica entre registros, sin contar los pines.
 
-| Timing global    |    Ahora |    Antes |
-|------------------|---------:|---------:|
-| ¿Cumple?         |       Sí |       Sí |
-| WNS (peor setup) | 0.062 ns | 0.005 ns |
-| WHS (peor hold)  | 0.047 ns | 0.065 ns |
-| Rutas que fallan |        0 |        0 |
+| Timing global    |    Valor |
+|------------------|---------:|
+| ¿Cumple?         |       Sí |
+| WNS (peor setup) | 0.062 ns |
+| WHS (peor hold)  | 0.047 ns |
+| Rutas que fallan |        0 |
 
 Ruta más justa: `i_pcileech_ft601/OE_reg/C` → `ft601_data[1]` (margen 0.062 ns).
 
@@ -71,12 +69,12 @@ La velocidad real se mide con: `python3 test_ft601_stress.py --batches 10000`
 
 ## 5. Potencia estimada
 
-| Concepto             |   Ahora |   Antes |
-|----------------------|--------:|--------:|
-| Total                | 0.170 W | 0.351 W |
-| Dinámica             | 0.071 W | 0.254 W |
-| Estática             | 0.099 W | 0.098 W |
-| Temperatura del chip | 25.5 °C | 25.9 °C |
+| Concepto             |   Valor |
+|----------------------|--------:|
+| Total                | 0.170 W |
+| Dinámica             | 0.071 W |
+| Estática             | 0.099 W |
+| Temperatura del chip | 25.5 °C |
 
 Es una estimación de Vivado (confianza: Low), no una medición.
 

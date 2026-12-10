@@ -24,9 +24,6 @@ def resumen(t):
 
 util, pot, mod, tim = (leer(tmp / f) for f in
     ("utilizacion.rpt", "potencia.rpt", "modulos.rpt", "timing.rpt"))
-impl = raiz / "ft601/ft601.runs/impl_1"
-util0, pot0, tim0 = (leer(impl / f"ft601_{f}.rpt") for f in
-    ("utilization_placed", "power_routed", "timing_summary_routed"))
 
 bloques = []     # ("h", texto) | ("p", texto) | ("t", encabezado, filas)
 h = lambda s: bloques.append(("h", s))
@@ -43,10 +40,9 @@ REC = [("Slice LUTs", "LUT"), ("LUT as Logic", "  - como lógica"),
        ("MMCME2_ADV", "MMCM"), ("PLLE2_ADV", "PLL")]
 filas = []
 for k, nom in REC:
-    f, f0 = fila(util, k), fila(util0, k)
-    if f: filas.append([nom, n(f[0]), n(f[1]), f"{f[2]:.2f}%", f"{f0[2]:.2f}%" if f0 else "-"])
-t(["Recurso", "Usado", "Disponible", "% usado", "% antes"], filas)
-p('"% antes" es la compilación del proyecto en ft601.runs/impl_1.')
+    f = fila(util, k)
+    if f: filas.append([nom, n(f[0]), n(f[1]), f"{f[2]:.2f}%"])
+t(["Recurso", "Usado", "Disponible", "% usado"], filas)
 
 h("2. Recursos por módulo")
 M = {}
@@ -84,14 +80,14 @@ for nom, per, wns, whs, ws_int, ws_ent, ws_sal in csv.reader(open(tmp / "relojes
 t(["Reloj", "Frecuencia", "Máx. interna", "Margen setup", "Margen hold"], filas)
 p('"Frecuencia" es la definida en el .xdc, no una medición. "Máx. interna" es la que '
   "aguantaría la lógica entre registros, sin contar los pines.")
-R = resumen(tim); R0 = resumen(tim0)
+R = resumen(tim)
 if R:
     ok = float(R[0]) >= 0 and float(R[4]) >= 0 and float(R[8]) >= 0
-    t(["Timing global", "Ahora", "Antes"], [
-        ["¿Cumple?", "Sí" if ok else "NO", ("Sí" if R0 and float(R0[0]) >= 0 else "NO") if R0 else "-"],
-        ["WNS (peor setup)", f"{R[0]} ns", f"{R0[0]} ns" if R0 else "-"],
-        ["WHS (peor hold)", f"{R[4]} ns", f"{R0[4]} ns" if R0 else "-"],
-        ["Rutas que fallan", R[2], R0[2] if R0 else "-"]])
+    t(["Timing global", "Valor"], [
+        ["¿Cumple?", "Sí" if ok else "NO"],
+        ["WNS (peor setup)", f"{R[0]} ns"],
+        ["WHS (peor hold)", f"{R[4]} ns"],
+        ["Rutas que fallan", R[2]]])
 ini, fin, sl = leer(tmp / "critico.csv").strip().split(",")
 p(f"Ruta más justa: {ini} -> {fin} (margen {float(sl):.3f} ns).")
 f6 = rel.get("net_ft601_clk")
@@ -109,7 +105,7 @@ if f6:
 
 # ---- Potencia ---------------------------------------------------------------
 h("5. Potencia estimada")
-t(["Concepto", "Ahora", "Antes"], [[nom, f"{dato(pot,k)} {u}", f"{dato(pot0,k)} {u}" if pot0 else "-"]
+t(["Concepto", "Valor"], [[nom, f"{dato(pot,k)} {u}"]
     for k, nom, u in (("Total On-Chip Power (W)", "Total", "W"), ("Dynamic (W)", "Dinámica", "W"),
                       ("Device Static (W)", "Estática", "W"), ("Junction Temperature (C)", "Temperatura del chip", "°C"))])
 p(f"Es una estimación de Vivado (confianza: {dato(pot,'Confidence Level')}), no una medición.")
