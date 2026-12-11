@@ -52,7 +52,7 @@ for l in mod.splitlines():
         c = [x.strip() for x in l.strip("|").split("|")]
         if len(c) == 10 and c[2].isdigit():
             M[c[0]] = [int(x) for x in (c[2], c[6], c[7])]
-NOM = {"i_pcileech_ft601": "Controlador FT601", "loop": "FIFO de loopback",
+NOM = {"i_pcileech_ft601": "Controlador FT601", "loop": "FIFO de loopback", "i_bloques": "Bloques de 4 KB",
        "(ft601)": "Top (ft601.v)", "u_ila_0": "Depuración: ILA 0",
        "u_ila_1": "Depuración: ILA 1", "dbg_hub": "Depuración: dbg_hub"}
 filas = [[v, *map(n, M[k])] for k, v in NOM.items() if k in M]
@@ -101,7 +101,7 @@ if f6:
     mhz = 1000 / f6["per"]; bw = mhz * 4
     t(["Concepto", "Valor"], [["Ancho del bus", "32 bits"], ["Reloj", f"{mhz:.0f} MHz"],
         ["Un solo sentido", f"{bw:.0f} MB/s"], ["Loopback (ida y vuelta), por sentido", f"{bw/2:.0f} MB/s"]])
-    p("La velocidad real se mide con: python3 test_ft601_stress.py --batches 10000")
+    p("La velocidad real se mide con: python3 medir_velocidad.py")
 
 # ---- Potencia ---------------------------------------------------------------
 h("5. Potencia estimada")

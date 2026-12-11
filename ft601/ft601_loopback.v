@@ -163,3 +163,51 @@ module ft601_loopback (
     end
 
 endmodule
+
+
+// ============================================================================
+// Va entre la FIFO y el FT601: los datos salen en BLOQUES DE 1024 PALABRAS (4 KB),
+// que es justo una bandeja del FT601.
+//
+// POR QUE: si al FT601 le dejas de escribir a media bandeja, cree que ya acabaste,
+// manda un paquete incompleto y le corta la lectura a la PC.
+//
+// Lo que sobra (menos de 1024) sale cuando la PC deja de mandar por ESPERA ciclos.
+// ============================================================================
+module bloques #(
+    parameter integer ESPERA = 1024     // 1024 ciclos = 10 us
+)(
+    input  wire clk,
+    input  wire reset,
+    input  wire entra,                  // entro una palabra a la FIFO
+    input  wire pide,                   // el FT601 pide una palabra
+    output wire saca,                   // sacarla de la FIFO
+    output wire hay                     // hay algo listo para mandar
+);
+    reg [15:0] pend;                    // palabras en la FIFO
+    reg [10:0] faltan;                  // palabras que faltan de este bloque
+    reg        vaciando;                // mandar lo que sobra
+    reg [$clog2(ESPERA):0] quieto;      // ciclos sin que llegue nada de la PC
+
+    assign hay  = (pend != 0) && (faltan != 0 || vaciando);
+    assign saca = pide && hay;
+
+    wire fin_bloque = (faltan == 0) || (faltan == 1 && saca);
+
+    always @(posedge clk or posedge reset)
+        if (reset) begin
+            pend <= 0;  faltan <= 0;  vaciando <= 1'b0;  quieto <= 0;
+        end else begin
+            pend <= pend + entra - saca;
+
+            // empieza otro bloque solo si ya estan sus 1024 palabras
+            if (fin_bloque && pend >= 16'd1024 + saca) faltan <= 11'd1024;
+            else if (saca && faltan != 0)              faltan <= faltan - 1'b1;
+
+            if (entra)                quieto <= 0;
+            else if (quieto < ESPERA) quieto <= quieto + 1'b1;
+
+            if (entra || pend == 0)   vaciando <= 1'b0;
+            else if (quieto == ESPERA) vaciando <= 1'b1;
+        end
+endmodule

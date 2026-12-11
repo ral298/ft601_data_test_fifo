@@ -2,18 +2,18 @@
 
 - **FPGA:** xc7a75tfgg484-2
 - **Vivado:** 2025.1
-- **Diseño compilado:** 2026-12-09 21:52
-- **Reporte generado:** 2026-12-09 22:11
+- **Diseño compilado:** 2026-12-10 21:30
+- **Reporte generado:** 2026-12-10 22:47
 
 ## 1. Recursos usados
 
 | Recurso                 | Usado | Disponible | % usado |
 |-------------------------|------:|-----------:|--------:|
-| LUT                     | 2,176 |     47,200 |   4.61% |
-|   - como lógica         | 1,958 |     47,200 |   4.15% |
+| LUT                     | 2,226 |     47,200 |   4.72% |
+|   - como lógica         | 2,008 |     47,200 |   4.25% |
 |   - como memoria        |   218 |     19,000 |   1.15% |
-| Flip-flops              | 3,628 |     94,400 |   3.84% |
-| Slices                  | 1,209 |     15,850 |   7.63% |
+| Flip-flops              | 3,632 |     94,400 |   3.85% |
+| Slices                  | 1,165 |     15,850 |   7.35% |
 | Block RAM (36 Kb)       |    40 |        105 |  38.10% |
 | DSP                     |     0 |        180 |   0.00% |
 | Pines de E/S            |    48 |        285 |  16.84% |
@@ -25,36 +25,37 @@
 
 | Módulo              |   LUT | Flip-flops | Block RAM |
 |---------------------|------:|-----------:|----------:|
-| Controlador FT601   |   151 |        183 |         0 |
-| FIFO de loopback    |    90 |         78 |        32 |
-| Top (ft601.v)       |    33 |        101 |         0 |
-| Depuración: ILA 0   |   692 |      1,231 |         4 |
+| Controlador FT601   |   163 |        175 |         0 |
+| FIFO de loopback    |    89 |         78 |        32 |
+| Bloques de 4 KB     |    65 |         39 |         0 |
+| Top (ft601.v)       |    10 |         74 |         0 |
+| Depuración: ILA 0   |   689 |      1,231 |         4 |
 | Depuración: ILA 1   |   738 |      1,282 |         4 |
 | Depuración: dbg_hub |   473 |        753 |         0 |
-| TOTAL               | 2,176 |      3,628 |        40 |
+| TOTAL               | 2,226 |      3,632 |        40 |
 
-La depuración (ILA) ocupa el 87% de las LUT y el 90% de los flip-flops usados. Sin ella, el diseño son 273 LUT, 362 flip-flops y 32 Block RAM.
+La depuración (ILA) ocupa el 85% de las LUT y el 90% de los flip-flops usados. Sin ella, el diseño son 326 LUT, 366 flip-flops y 32 Block RAM.
 
 ## 3. Relojes y frecuencias
 
 | Reloj                  | Frecuencia | Máx. interna | Margen setup | Margen hold |
 |------------------------|-----------:|-------------:|-------------:|------------:|
-| clk (sistema)          |  100.0 MHz |    158.4 MHz |     3.688 ns |    0.058 ns |
-| ft601_clk (bus FT601)  |  100.0 MHz |    130.5 MHz |     0.062 ns |    0.047 ns |
-| TCK (JTAG, depuración) |   30.3 MHz |    175.2 MHz |    27.293 ns |    0.100 ns |
+| clk (sistema)          |  100.0 MHz |    189.9 MHz |     4.735 ns |    0.090 ns |
+| ft601_clk (bus FT601)  |  100.0 MHz |    116.3 MHz |     0.381 ns |    0.049 ns |
+| TCK (JTAG, depuración) |   30.3 MHz |    178.9 MHz |    27.410 ns |    0.063 ns |
 
 "Frecuencia" es la definida en el .xdc, no una medición. "Máx. interna" es la que aguantaría la lógica entre registros, sin contar los pines.
 
 | Timing global    |    Valor |
 |------------------|---------:|
 | ¿Cumple?         |       Sí |
-| WNS (peor setup) | 0.062 ns |
-| WHS (peor hold)  | 0.047 ns |
+| WNS (peor setup) | 0.381 ns |
+| WHS (peor hold)  | 0.049 ns |
 | Rutas que fallan |        0 |
 
-Ruta más justa: `i_pcileech_ft601/OE_reg/C` → `ft601_data[1]` (margen 0.062 ns).
+Ruta más justa: `i_pcileech_ft601/OE_reg/C` → `ft601_data[6]` (margen 0.381 ns).
 
-En ft601_clk el margen es de 0.062 ns en pines de salida, 1.266 ns en pines de entrada y 2.338 ns en la lógica interna.
+En ft601_clk el margen es de 0.381 ns en pines de salida, 1.415 ns en pines de entrada y 1.400 ns en la lógica interna.
 
 ## 4. Ancho de banda teórico del bus FT601
 
@@ -65,16 +66,16 @@ En ft601_clk el margen es de 0.062 ns en pines de salida, 1.266 ns en pines de e
 | Un solo sentido                      | 400 MB/s |
 | Loopback (ida y vuelta), por sentido | 200 MB/s |
 
-La velocidad real se mide con: `python3 test_ft601_stress.py --batches 10000`
+La velocidad real se mide con: `python3 medir_velocidad.py`
 
 ## 5. Potencia estimada
 
 | Concepto             |   Valor |
 |----------------------|--------:|
-| Total                | 0.170 W |
-| Dinámica             | 0.071 W |
+| Total                | 0.153 W |
+| Dinámica             | 0.054 W |
 | Estática             | 0.099 W |
-| Temperatura del chip | 25.5 °C |
+| Temperatura del chip | 25.4 °C |
 
 Es una estimación de Vivado (confianza: Low), no una medición.
 

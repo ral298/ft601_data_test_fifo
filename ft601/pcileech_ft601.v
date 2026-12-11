@@ -27,7 +27,8 @@ module pcileech_ft601(
     input [31:0]        din,
     input               din_wr_en,
     output              din_req_data,
-    input               rx_ok           // 1 = la FIFO tiene espacio para recibir
+    input               rx_ok,          // 1 = la FIFO tiene espacio para recibir
+    input               tx_hay          // 1 = hay algo que mandar
     );
     
     initial begin
@@ -58,7 +59,7 @@ module pcileech_ft601(
 	 //assign             OE                  = 1'b1;
 	 reg [2:0] data_queue_count;
     //assign        data_queue_count    = 0;     
-	 reg [3:0]state;
+	 (* fsm_safe_state = "default_state" *) reg [3:0]state;
     //assign [3:0]       state               = `S_FT601_IDLE;
 
 
@@ -188,7 +189,7 @@ module pcileech_ft601(
             `S_FT601_IDLE:
                 if ( !FT601_RXF_N && rx_ok )
                     state <= `S_FT601_RX_WAIT1;
-                else if ( !FT601_TXE_N  )//&& (data_queue_count > 0)
+                else if ( !FT601_TXE_N && (tx_hay || data_queue_count != 0) ) // sin nada que mandar, mejor esperar aqui
                     state <= `S_FT601_TX_WAIT1;
             // ----------------------------------------------------------------
             // RX DATA FROM THE FT601:
@@ -219,6 +220,8 @@ module pcileech_ft601(
             `S_FT601_TX_COOLDOWN1:
                 state <= `S_FT601_TX_COOLDOWN2;
             `S_FT601_TX_COOLDOWN2:
+                state   <= `S_FT601_IDLE;
+            default:        // nunca deberia pasar; si pasa, no quedarse trabado
                 state   <= `S_FT601_IDLE;
         endcase
 

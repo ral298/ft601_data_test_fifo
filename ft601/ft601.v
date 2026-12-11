@@ -86,8 +86,20 @@ module ft601 /*#(
         //tickcount64_reload  <= user_sw2_n ? 0 : (tickcount64_reload + 1);
     end
 	 
-    assign rst =  ((tickcount64 < 64) ? 1'b1 : 1'b0);
+    // 64 ciclos de reset al encender o con sw2. Sale de un registro, asi no tiene picos.
+    reg [6:0] arranque = 0;
+    always @ ( posedge clk )
+        if (!user_sw2_n)        arranque <= 0;
+        else if (!arranque[6])  arranque <= arranque + 1'b1;
+    assign rst = !arranque[6];
     assign ft601_rst_n = ~rst;
+
+    // El mismo reset, pero soltado en sincronia con ft601_clk
+    reg [2:0] rst_sinc = 3'b111;
+    always @ ( posedge ft601_clk or posedge rst )
+        if (rst) rst_sinc <= 3'b111;
+        else     rst_sinc <= {rst_sinc[1:0], 1'b0};
+    wire rst_ft = rst_sinc[2];
     wire led_pwronblink;
     
     assign led_pwronblink= (tickcount64[26] == 0);
@@ -96,6 +108,8 @@ module ft601 /*#(
     OBUF led_ld1_obuf(.O(user_ld1_n), .I(led_pwronblink));
     
     wire        fifo_rx_ok;   // la FIFO tiene espacio para recibir del FT601
+    wire        tx_hay;       // hay algo listo para mandar a la PC
+    wire        tx_saca;      // sacar una palabra de la FIFO
     // ----------------------------------------------------
     // BUFFERED COMMUNICATION DEVICE (FT601)
     // ----------------------------------------------------
@@ -107,9 +121,9 @@ module ft601 /*#(
 	 reg [31:0] core_din_n;
     reg        core_din_wr_en_n;
 	 
-	 always @(posedge ft601_clk,posedge rst)
+	 always @(posedge ft601_clk,posedge rst_ft)
 	 begin
-		if(rst) begin
+		if(rst_ft) begin
 		core_din_n<=32'h0;
 		core_din_wr_en_n<=1'h0;	
 		
@@ -127,7 +141,7 @@ module ft601 /*#(
         // SYS
         .clk                ( ft601_clk             ),
         //.clk_com            ( ft601_clk             ),
-        .rst                ( rst                   ),
+        .rst                ( rst_ft                ),
         //.led_state_txdata   ( led_com               ),  // ->
         //.led_state_invert   ( led_pwronblink        ),  // <-
         // FIFO CTL <--> COM CTL
@@ -155,13 +169,24 @@ module ft601 /*#(
         .din                ( core_din_n              ),  // <- [31:0]
         .din_wr_en          ( core_din_wr_en_n        ),  // <-
         .rx_ok              ( fifo_rx_ok            ),
+        .tx_hay             ( tx_hay                ),
         .din_req_data       ( core_din_ready        )   // ->  //solicita que le pasen un siguiente dato, la fifo tendra que ddar el siguiente dato al ser solicitado. 
     );
 	 
 	 
+	 // Manda a la PC en bloques completos de 4 KB (esta en ft601_loopback.v)
+	 bloques i_bloques (
+        .clk        (ft601_clk),
+        .reset      (rst_ft),
+        .entra      (com_rx_valid32),
+        .pide       (core_din_ready),
+        .saca       (tx_saca),
+        .hay        (tx_hay)
+    );
+
 	 ft601_loopback loop (
         .clk        (ft601_clk),
-        .reset      (rst),
+        .reset      (rst_ft),
 
         .din_data   (com_rx_data32),
         .din_valid  (com_rx_valid32),
@@ -169,7 +194,7 @@ module ft601 /*#(
 
         .dout_data  (core_din),
         .dout_valid (core_din_wr_en),
-        .dout_req_data(core_din_ready),
+        .dout_req_data(tx_saca),
         .rx_ok      (fifo_rx_ok)
     );
     
@@ -231,9 +256,9 @@ module ft601 /*#(
 	reg [9:0]mem_status;
 	reg [3:0]con_mem_status;
 	reg [3:0]con_mem_status_led;
-	always @(posedge ft601_clk,posedge rst)
+	always @(posedge ft601_clk,posedge rst_ft)
 	 begin
-		if(rst) begin
+		if(rst_ft) begin
             con0<=1'h0;
             con1<=1'h0;
             con2<=1'h0;	

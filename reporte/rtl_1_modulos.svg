@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 1747 510"
+     preserveAspectRatio="xMidYMid meet"
+     version="1.1"
+     baseProfile="full"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:ev="http://www.w3.org/2001/xml-events"
+     xml:space="preserve">
+<title>ft601</title>
+<desc>Nlview schematic (SVG)</desc>
+<clipPath id="clippingbbox">
+<rect x="0" y="0" width="1747" height="510" />
+</clipPath>
+<g stroke="#19b400"
+   stroke-width="1"
+   stroke-linecap="butt"
+   stroke-linejoin="miter"
+   stroke-miterlimit="4"
+   stroke-dasharray="none"
+   stroke-dashoffset="0"
+   fill="none"
+   font-family="Helvetica"
+   font-style="normal"
+   font-size="12"
+   writing-mode="lr-tb"
+   cursor="crosshair"
+   clip-path="url(#clippingbbox)">
+<path d="M0 0h1746v511h-1746z" stroke="none" fill="white" />
+<g stroke="black">
+<path d="M134 210l-7 7h-14v-14h14z" />
+<text x="109" y="210" fill="black" stroke-width="0" text-anchor="end" dy="4.4">ft601_clk</text>
+<path d="M134 350l-7 7h-14v-14h14z" />
+<text x="109" y="350" fill="black" stroke-width="0" text-anchor="end" dy="4.4">ft601_rxf_n</text>
+<path d="M134 370l-7 7h-14v-14h14z" />
+<text x="109" y="370" fill="black" stroke-width="0" text-anchor="end" dy="4.4">ft601_txe_n</text>
+<path d="M264 178h60v102h-60z" stroke="none" fill="#dfebf8" />
+<path d="M264 178h60v102h-60z" />
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M275 183v12" />
+<path d="M269 189h12" />
+</g>
+<g stroke="black">
+<path d="M267 181h16v16h-16z" />
+<text x="294" y="176" fill="black" stroke-width="0" text-anchor="middle" dy="-1.6">i_bloques</text>
+<text x="294" y="282" fill="black" stroke-width="0" text-anchor="middle" dy="9.6">bloques</text>
+<path d="M254 210h10" />
+<text x="262" y="209" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">clk</text>
+<path d="M254 230h10" />
+<text x="262" y="229" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">entra</text>
+<path d="M334 230h-10" />
+<text x="326" y="229" fill="black" stroke-width="0" font-size="10" dy="-1.33333">hay</text>
+<path d="M254 250h10" />
+<text x="262" y="249" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">pide</text>
+<path d="M254 270h10" />
+<text x="262" y="269" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">reset</text>
+<path d="M334 250h-10" />
+<text x="326" y="249" fill="black" stroke-width="0" font-size="10" dy="-1.33333">saca</text>
+<path d="M274 210h-10" />
+<path d="M274 230h-10" />
+<path d="M314 230h10" />
+<path d="M274 250h-10" />
+<path d="M274 270h-10" />
+<path d="M314 250h10" />
+<path d="M624 198h60v122h-60z" stroke="none" fill="#dfebf8" />
+<path d="M624 198h60v122h-60z" />
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M635 203v12" />
+<path d="M629 209h12" />
+</g>
+<g stroke="black">
+<path d="M627 201h16v16h-16z" />
+<text x="654" y="196" fill="black" stroke-width="0" text-anchor="middle" dy="-1.6">loop</text>
+<text x="654" y="322" fill="black" stroke-width="0" text-anchor="middle" dy="9.6">ft601_loopback</text>
+<path d="M614 230h10" />
+<text x="622" y="229" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">clk</text>
+<path d="M614 270h10" />
+<text x="622" y="269" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">din_valid</text>
+<path d="M614 290h10" />
+<text x="622" y="289" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">dout_req_data</text>
+<path d="M694 270h-10" />
+<text x="686" y="269" fill="black" stroke-width="0" font-size="10" dy="-1.33333">dout_valid</text>
+<path d="M614 310h10" />
+<text x="622" y="309" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">reset</text>
+<path d="M694 290h-10" />
+<text x="686" y="289" fill="black" stroke-width="0" font-size="10" dy="-1.33333">rx_ok</text>
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M614 250h10" />
+<text x="622" y="249" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">din_data[31:0]</text>
+<path d="M694 250h-10" />
+<text x="686" y="249" fill="black" stroke-width="0" font-size="10" dy="-1.33333">dout_data[31:0]</text>
+</g>
+<g stroke="black">
+<path d="M634 230h-10" />
+<path d="M634 270h-10" />
+<path d="M634 290h-10" />
+<path d="M674 270h10" />
+<path d="M634 310h-10" />
+<path d="M674 290h10" />
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M634 250h-10" />
+<path d="M674 250h10" />
+<path d="M934 40h60v60h-60z" stroke="none" fill="#ffffcc" />
+</g>
+<g stroke="black">
+<path d="M934 40h60v60h-60z" />
+<path d="M934 63l7 -3l-7 -3" />
+<text x="964" y="38" fill="black" stroke-width="0" dy="-1.6">core_din_wr_en_n_reg</text>
+<text x="964" y="102" fill="black" stroke-width="0" text-anchor="middle" dy="9.6">RTL_REG_ASYNC</text>
+<path d="M924 60h10" />
+<text x="943" y="60" fill="black" stroke-width="0" font-size="10" dy="3.66667">C</text>
+<path d="M954 30v10" />
+<text x="951" y="42" fill="black" stroke-width="0" font-size="10" dy="8">CLR</text>
+<path d="M924 80h10" />
+<text x="936" y="80" fill="black" stroke-width="0" font-size="10" dy="3.66667">D</text>
+<path d="M1004 70h-10" />
+<text x="992" y="70" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">Q</text>
+<path d="M946 212h60v60h-60z" stroke="none" fill="#fcfc35" />
+<path d="M946 212h60v60h-60z" />
+<path d="M942 208h60v60h-60z" stroke="none" fill="#fdfd67" />
+<path d="M942 208h60v60h-60z" />
+<path d="M938 204h60v60h-60z" stroke="none" fill="#fefe99" />
+<path d="M938 204h60v60h-60z" />
+<path d="M934 200h60v60h-60z" stroke="none" fill="#ffffcc" />
+<path d="M934 200h60v60h-60z" />
+<path d="M934 223l7 -3l-7 -3" />
+<text x="964" y="198" fill="black" stroke-width="0" dy="-1.6">core_din_n_reg[31:0]</text>
+<text x="964" y="274" fill="black" stroke-width="0" text-anchor="middle" dy="9.6">RTL_REG_ASYNC</text>
+<path d="M924 220h10" />
+<text x="943" y="220" fill="black" stroke-width="0" font-size="10" dy="3.66667">C</text>
+<path d="M954 190v10" />
+<text x="951" y="202" fill="black" stroke-width="0" font-size="10" dy="8">CLR</text>
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M924 240h10" />
+<text x="936" y="240" fill="black" stroke-width="0" font-size="10" dy="3.66667">D</text>
+<path d="M1004 230h-10" />
+<text x="992" y="230" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="3.66667">Q</text>
+<path d="M1324 268h60v202h-60z" stroke="none" fill="#dfebf8" />
+</g>
+<g stroke="black">
+<path d="M1324 268h60v202h-60z" />
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M1335 273v12" />
+<path d="M1329 279h12" />
+</g>
+<g stroke="black">
+<path d="M1327 271h16v16h-16z" />
+<text x="1354" y="266" fill="black" stroke-width="0" text-anchor="middle" dy="-1.6">i_pcileech_ft601</text>
+<text x="1354" y="472" fill="black" stroke-width="0" text-anchor="middle" dy="9.6">pcileech_ft601</text>
+<path d="M1394 340h-10" />
+<text x="1386" y="339" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_OE_N</text>
+<path d="M1394 360h-10" />
+<text x="1386" y="359" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_RD_N</text>
+<path d="M1314 300h10" />
+<text x="1322" y="299" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">FT601_RXF_N</text>
+<path d="M1394 380h-10" />
+<text x="1386" y="379" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_SIWU_N</text>
+<path d="M1314 320h10" />
+<text x="1322" y="319" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">FT601_TXE_N</text>
+<path d="M1394 400h-10" />
+<text x="1386" y="399" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_WR_N</text>
+<path d="M1314 340h10" />
+<text x="1322" y="339" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">clk</text>
+<path d="M1394 420h-10" />
+<text x="1386" y="419" fill="black" stroke-width="0" font-size="10" dy="-1.33333">din_req_data</text>
+<path d="M1314 380h10" />
+<text x="1322" y="379" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">din_wr_en</text>
+<path d="M1394 460h-10" />
+<text x="1386" y="459" fill="black" stroke-width="0" font-size="10" dy="-1.33333">dout_valid</text>
+<path d="M1314 400h10" />
+<text x="1322" y="399" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">rst</text>
+<path d="M1314 420h10" />
+<text x="1322" y="419" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">rx_ok</text>
+<path d="M1314 440h10" />
+<text x="1322" y="439" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">tx_hay</text>
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M1394 300h-10" />
+<text x="1386" y="299" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_BE[3:0]</text>
+<path d="M1394 320h-10" />
+<text x="1386" y="319" fill="black" stroke-width="0" font-size="10" dy="-1.33333">FT601_DATA[31:0]</text>
+<path d="M1314 360h10" />
+<text x="1322" y="359" fill="black" stroke-width="0" font-size="10" text-anchor="end" dy="-1.33333">din[31:0]</text>
+<path d="M1394 440h-10" />
+<text x="1386" y="439" fill="black" stroke-width="0" font-size="10" dy="-1.33333">dout[31:0]</text>
+</g>
+<g stroke="black">
+<path d="M1374 340h10" />
+<path d="M1374 360h10" />
+<path d="M1334 300h-10" />
+<path d="M1374 380h10" />
+<path d="M1334 320h-10" />
+<path d="M1374 400h10" />
+<path d="M1334 340h-10" />
+<path d="M1374 420h10" />
+<path d="M1334 380h-10" />
+<path d="M1374 460h10" />
+<path d="M1334 400h-10" />
+<path d="M1334 420h-10" />
+<path d="M1334 440h-10" />
+</g>
+<g stroke="black" stroke-width="3">
+<path d="M1374 300h10" />
+<path d="M1374 320h10" />
+<path d="M1334 360h-10" />
+<path d="M1374 440h10" />
+<path d="M1574 300v-7h14l7 7l-7 7h-14z" />
+<text x="1599" y="300" fill="black" stroke-width="0" dy="4.4">ft601_be[3:0]</text>
+<path d="M1574 320l7 -7h9l7 7l-7 7h-9z" />
+<text x="1601" y="320" fill="black" stroke-width="0" dy="4.4">ft601_data[31:0]</text>
+</g>
+<g stroke="black">
+<path d="M1574 340v-7h14l7 7l-7 7h-14z" />
+<text x="1599" y="340" fill="black" stroke-width="0" dy="4.4">ft601_oe_n</text>
+<path d="M1574 360v-7h14l7 7l-7 7h-14z" />
+<text x="1599" y="360" fill="black" stroke-width="0" dy="4.4">ft601_rd_n</text>
+<path d="M1574 400v-7h14l7 7l-7 7h-14z" />
+<text x="1599" y="400" fill="black" stroke-width="0" dy="4.4">ft601_wr_n</text>
+</g>
+<g stroke="green" stroke-width="3">
+<path d="M614 250h-120v250h1040v-60h-140" />
+<path d="M694 250h140v-10h90" />
+<path d="M1004 230h180v130h130" />
+<path d="M1394 300h180" />
+<path d="M1394 320h180" />
+</g>
+<g>
+<path d="M254 230h-60v-80h280v120h140" />
+<path d="M474 150h1080v310h-160" />
+<path d="M472 148h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M254 250h-80v-120h1360v290h-140" />
+<path d="M694 270h120v-190h110" />
+<path d="M1004 70h200v310h110" />
+<path d="M694 290h120v130h500" />
+</g>
+<g stroke-dasharray="7,3" stroke-dashoffset="3">
+<path d="M134 210h20v100h280v-140h420" />
+<path d="M854 220h70" />
+<path d="M852 168h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M852 218h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M154 210h100" />
+<path d="M152 208h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M434 230h180" />
+<path d="M432 228h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M924 60h-70v280h460" />
+</g>
+<g>
+<path d="M1394 340h180" />
+<path d="M1394 360h180" />
+</g>
+<g stroke-dasharray="7,3" stroke-dashoffset="3">
+<path d="M134 350h700v-50h480" />
+</g>
+<g>
+<path d="M134 370h740v-50h440" />
+<path d="M1394 400h180" />
+</g>
+<g stroke-dasharray="7,3" stroke-dashoffset="3">
+<path d="M254 270h-60v60h260v-220h420" />
+<path d="M872 108h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M454 310h160" />
+<path d="M452 308h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M954 30v-20h-80v160h290v230h150" />
+<path d="M952 168h5v5h-5z" stroke="none" fill="#19b400" />
+<path d="M954 170v20" />
+</g>
+<g>
+<path d="M334 230h80v210h900" />
+<path d="M334 250h60v40h220" />
+</g>
+</g>
+</svg>

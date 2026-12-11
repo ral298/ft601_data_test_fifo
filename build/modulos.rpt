@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Wed Dec  9 22:11:21 2026
+| Date         : Thu Dec 10 22:47:51 2026
 | Host         : ral298-System-Product-Name running 64-bit Ubuntu 22.04.5 LTS
-| Command      : report_utilization -hierarchical -file /tmp/tmp.G5ZjBRMlca/modulos.rpt
+| Command      : report_utilization -hierarchical -file /tmp/tmp.252454Qb8C/modulos.rpt
 | Design       : ft601
 | Device       : xc7a75tfgg484-2
 | Speed File   : -2
@@ -22,8 +22,8 @@ Table of Contents
 +-------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 |                                 Instance                                |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
 +-------------------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
-| ft601                                                                   |                                                (top) |       2176 |       1958 |      24 |  194 | 3628 |     40 |      0 |          0 |
-|   (ft601)                                                               |                                                (top) |         33 |         33 |       0 |    0 |  101 |      0 |      0 |          0 |
+| ft601                                                                   |                                                (top) |       2226 |       2008 |      24 |  194 | 3632 |     40 |      0 |          0 |
+|   (ft601)                                                               |                                                (top) |         10 |         10 |       0 |    0 |   74 |      0 |      0 |          0 |
 |   dbg_hub                                                               |                                              dbg_hub |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
 |     inst                                                                |                           dbg_hub_xsdbm_v3_0_4_xsdbm |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
 |       BSCANID.u_xsdbm_id                                                |                        dbg_hub_xsdbm_v3_0_4_xsdbm_id |        473 |        449 |      24 |    0 |  753 |      0 |      0 |          0 |
@@ -44,16 +44,17 @@ Table of Contents
 |                     gconvfifo.rf                                        |           dbg_hub_fifo_generator_top__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
 |                       grf.rf                                            |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
 |           U_XSDB_BUS_CONTROLLER                                         |                         dbg_hub_xsdbm_v3_0_4_bus_ctl |         84 |         84 |       0 |    0 |   54 |      0 |      0 |          0 |
-|   i_pcileech_ft601                                                      |                                       pcileech_ft601 |        151 |        151 |       0 |    0 |  183 |      0 |      0 |          0 |
-|   loop                                                                  |                                       ft601_loopback |         90 |         90 |       0 |    0 |   78 |     32 |      0 |          0 |
-|   u_ila_0                                                               |                                              u_ila_0 |        692 |        598 |       0 |   94 | 1231 |      4 |      0 |          0 |
-|     inst                                                                |                              u_ila_0_ila_v6_2_18_ila |        692 |        598 |       0 |   94 | 1231 |      4 |      0 |          0 |
-|       ila_core_inst                                                     |                         u_ila_0_ila_v6_2_18_ila_core |        691 |        597 |       0 |   94 | 1225 |      4 |      0 |          0 |
+|   i_bloques                                                             |                                              bloques |         65 |         65 |       0 |    0 |   39 |      0 |      0 |          0 |
+|   i_pcileech_ft601                                                      |                                       pcileech_ft601 |        163 |        163 |       0 |    0 |  175 |      0 |      0 |          0 |
+|   loop                                                                  |                                       ft601_loopback |         89 |         89 |       0 |    0 |   78 |     32 |      0 |          0 |
+|   u_ila_0                                                               |                                              u_ila_0 |        689 |        595 |       0 |   94 | 1231 |      4 |      0 |          0 |
+|     inst                                                                |                              u_ila_0_ila_v6_2_18_ila |        689 |        595 |       0 |   94 | 1231 |      4 |      0 |          0 |
+|       ila_core_inst                                                     |                         u_ila_0_ila_v6_2_18_ila_core |        688 |        594 |       0 |   94 | 1225 |      4 |      0 |          0 |
 |         (ila_core_inst)                                                 |                         u_ila_0_ila_v6_2_18_ila_core |         17 |          0 |       0 |   17 |   76 |      0 |      0 |          0 |
 |         u_ila_cap_ctrl                                                  |              u_ila_0_ila_v6_2_18_ila_cap_ctrl_legacy |         69 |         22 |       0 |   47 |  147 |      0 |      0 |          0 |
 |           u_cap_addrgen                                                 |                  u_ila_0_ila_v6_2_18_ila_cap_addrgen |         54 |         17 |       0 |   37 |  141 |      0 |      0 |          0 |
 |             (u_cap_addrgen)                                             |                  u_ila_0_ila_v6_2_18_ila_cap_addrgen |         13 |         12 |       0 |    1 |   78 |      0 |      0 |          0 |
-|         u_ila_regs                                                      |                     u_ila_0_ila_v6_2_18_ila_register |        504 |        503 |       0 |    1 |  835 |      0 |      0 |          0 |
+|         u_ila_regs                                                      |                     u_ila_0_ila_v6_2_18_ila_register |        501 |        500 |       0 |    1 |  835 |      0 |      0 |          0 |
 |           (u_ila_regs)                                                  |                     u_ila_0_ila_v6_2_18_ila_register |        254 |        253 |       0 |    1 |  158 |      0 |      0 |          0 |
 |           U_XSDB_SLAVE                                                  |                           u_ila_0_xsdbs_v1_0_5_xsdbs |         76 |         76 |       0 |    0 |  213 |      0 |      0 |          0 |
 |         u_trig                                                          |                      u_ila_0_ila_v6_2_18_ila_trigger |         45 |         18 |       0 |   27 |   75 |      0 |      0 |          0 |

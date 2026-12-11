@@ -2,6 +2,8 @@
 
 Comparación entre `respaldo_original/` (antes) y los archivos actuales (ahora).
 
+Para entender el diseño completo, lee [`reporte/ARQUITECTURA.md`](reporte/ARQUITECTURA.md).
+
 | | Antes | Ahora |
 |---|---|---|
 | Velocidad con verificación | 5.2 MB/s | **~135 MB/s** |
@@ -230,9 +232,25 @@ python3 sim/correr_sim.py                       # simular
 
 ## 6. Pendientes
 
-- **Margen de timing justo:** WNS de 0.062 ns. Cumple, pero hay que revisarlo si agregas lógica.
+- **Margen de timing justo:** WNS de 0.381 ns. Cumple, pero hay que revisarlo si agregas lógica.
 - **La copia en `~/Documentos/cic/DCC/verilog_usb3/vivado/ft601/` sigue con el bug.** Para
   corregirla, copia ahí los tres `.v` de `ft601/`.
 - **No uses los `.bit` viejos** (`ft601.bit` de la raíz y `ft601/ft601.runs/impl_1/ft601.bit`).
   El bueno es `build/ft601.bit`.
 - **`progra.sh` y `cp_bit.sh` son los scripts antiguos** y usan esos `.bit` viejos.
+
+---
+
+## Segunda ronda de cambios (Verilog)
+
+Los `.v` de antes están en `respaldo_v2/`.
+
+| Archivo | Cambio |
+|---|---|
+| `pcileech_ft601.v` | Solo pasa a escribir si hay algo que mandar (`tx_hay`) |
+| `pcileech_ft601.v` | Si la máquina de estados cae en un estado inválido, regresa a IDLE |
+| `ft601_loopback.v` | Nuevo módulo `bloques`: manda a la PC en bloques de 4 KB. Lo que sobra sale 10 µs después de que la PC deja de mandar |
+| `ft601.v` | Conecta lo anterior, y suelta el reset en sincronía con `ft601_clk` |
+
+Probado: 26/26 simulaciones y 655 millones de palabras en la tarjeta, 0 errores. La velocidad quedó
+igual (~150 MB/s por sentido), porque el límite está en el programa de la PC y no en la FPGA.
