@@ -1,6 +1,6 @@
 # Resumen de cambios: loopback FT601 + FPGA 75T
 
-Comparación entre `respaldo_original/` (antes) y los archivos actuales (ahora).
+Comparación entre la versión original (antes) y los archivos actuales (ahora).
 
 Para entender el diseño completo, lee [`reporte/ARQUITECTURA.md`](reporte/ARQUITECTURA.md).
 
@@ -207,7 +207,6 @@ Se siguen comprobando **todas** las palabras, igual que antes.
 | `sim/tb_ft601_grande.v` | Testbench con un modelo del chip FT601 |
 | `sim/correr_sim.py` | Genera los datos con numpy, simula con Icarus y compara |
 | `build/` | Bitstream nuevo y reportes de Vivado |
-| `respaldo_original/` | Archivos originales, sin modificar |
 
 ## 4. Cómo se comprobó
 
@@ -242,8 +241,6 @@ python3 sim/correr_sim.py                       # simular
 ---
 
 ## Segunda ronda de cambios (Verilog)
-
-Los `.v` de antes están en `respaldo_v2/`.
 
 | Archivo | Cambio |
 |---|---|

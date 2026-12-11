@@ -156,7 +156,6 @@ página. La versión con C **no la usa**.
 | `build/` | Lo que genera Vivado, como `ft601.bit` |
 | **Otros** | |
 | `RESUMEN_CAMBIOS.md` | Qué se corrigió y por qué |
-| `respaldo_v2/`, `respaldo_original/` | Versiones anteriores |
 
 ## Usarlo en tu propio programa
 

@@ -1,3 +1,5 @@
 # Punto de control de Vivado: se regenera con ./compilar_fpga.sh
 build/*.dcp
 __pycache__/
+# Versiones anteriores: se quedan solo en la PC
+respaldo*/

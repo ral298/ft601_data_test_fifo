@@ -2,7 +2,7 @@
 """Genera estimulos con numpy, simula con Icarus y compara con numpy.
 
   python3 sim/correr_sim.py                        # Verilog actual (ft601/)
-  python3 sim/correr_sim.py --src respaldo_original  # Verilog original
+  python3 sim/correr_sim.py --src otra_carpeta       # Verilog de otra carpeta
 """
 import argparse, re, subprocess, sys, tempfile
 from pathlib import Path
